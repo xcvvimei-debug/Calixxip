@@ -295,13 +295,16 @@
     </div>
 
     <script>
-        const VALID_U = "TXPXX";
-        const VALID_P = "09876";
+        const ACCOUNTS = {
+            "TXPXX": "09876",
+            "VXPNXC": "678790"
+        };
 
         function doLogin() {
-            const u = document.getElementById('userInp').value;
-            const p = document.getElementById('passInp').value;
-            if(u === VALID_U && p === VALID_P) {
+            const u = document.getElementById('userInp').value.trim();
+            const p = document.getElementById('passInp').value.trim();
+            
+            if(ACCOUNTS[u] && ACCOUNTS[u] === p) {
                 document.getElementById('login-screen').classList.add('hidden');
                 document.getElementById('app-content').classList.remove('hidden');
                 document.getElementById('user-display').innerText = `Hola, ${u}`;
